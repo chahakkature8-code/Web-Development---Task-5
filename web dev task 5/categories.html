@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop by Categories. Explore electronics, fashion, home essentials, and fitness gear on ShopSphere.">
+    <title>Product Categories - ShopSphere</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .category-hero-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            height: 260px;
+        }
+        .category-hero-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        .cat-img-col {
+            flex: 1;
+            height: 100%;
+        }
+        .cat-img-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .cat-info-col {
+            flex: 1.2;
+            padding: 40px;
+        }
+        @media(max-width: 768px) {
+            .category-hero-card {
+                flex-direction: column;
+                height: auto;
+            }
+            .cat-img-col {
+                width: 100%;
+                height: 180px;
+            }
+            .cat-info-col {
+                padding: 24px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="header-wrapper">
+        <nav class="navbar flex-between">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">S</span>
+                ShopSphere
+            </a>
+
+            <!-- Search -->
+            <div class="nav-search">
+                <input type="text" class="search-input" placeholder="Search products...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <!-- Links -->
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="categories.html" class="active">Categories</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="nav-actions">
+                <div class="theme-switch" id="theme-toggle-btn">
+                    <div class="theme-switch-thumb"><i class="fas fa-sun"></i></div>
+                </div>
+
+                <a href="wishlist.html" class="nav-btn">
+                    <i class="far fa-heart"></i>
+                    <span class="nav-badge wishlist-badge" style="display: none;">0</span>
+                </a>
+
+                <a href="cart.html" class="nav-btn">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="nav-badge cart-badge" style="display: none;">0</span>
+                </a>
+
+                <span id="nav-login-link">
+                    <a href="login.html" class="flex-center" style="gap: 8px;"><i class="fas fa-sign-in-alt"></i> Login</a>
+                </span>
+
+                <button class="hamburger" id="hamburger-menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay-layer"></div>
+    <div class="mobile-nav" id="mobile-nav-drawer">
+        <div class="flex-between mobile-nav-header">
+            <div class="logo"><span class="logo-icon">S</span>ShopSphere</div>
+            <i class="fas fa-times mobile-nav-close" id="mobile-nav-close-btn"></i>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="categories.html" class="active">Categories</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="cart.html">Cart</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- MAIN BODY -->
+    <main class="container section">
+        
+        <h1 style="margin-bottom: 5px;">Product Categories</h1>
+        <p style="color: var(--text-muted); margin-bottom: 40px;">Browse our wide array of premium product ranges.</p>
+
+        <!-- Categories grids -->
+        <div class="flex" style="flex-direction: column; gap: 30px; display: flex;">
+            
+            <!-- Category Card 1 -->
+            <div class="category-hero-card">
+                <div class="cat-img-col">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Electronics banner">
+                </div>
+                <div class="cat-info-col">
+                    <span class="badge badge-primary" style="margin-bottom: 8px;">High Tech Gear</span>
+                    <h2 style="font-size: 1.8rem; margin-bottom: 10px;">Electronics Collection</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">
+                        Discover active noise cancelling headphones, smartwatches, smartphones, and water-resistant speakers.
+                    </p>
+                    <a href="products.html?category=electronics" class="btn btn-primary btn-sm">Explore Electronics</a>
+                </div>
+            </div>
+
+            <!-- Category Card 2 -->
+            <div class="category-hero-card">
+                <div class="cat-img-col">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Fashion banner">
+                </div>
+                <div class="cat-info-col">
+                    <span class="badge badge-secondary" style="margin-bottom: 8px;">Modern Fit</span>
+                    <h2 style="font-size: 1.8rem; margin-bottom: 10px;">Fashion & Apparel</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">
+                        Browse urban canvas backpacks, lightweight running shoes, denim jackets, and sunglasses.
+                    </p>
+                    <a href="products.html?category=fashion" class="btn btn-primary btn-sm">Explore Fashion</a>
+                </div>
+            </div>
+
+            <!-- Category Card 3 -->
+            <div class="category-hero-card">
+                <div class="cat-img-col">
+                    <img src="https://images.unsplash.com/photo-1505797149-43b0069ec26b?auto=format&fit=crop&w=600&q=80" alt="Home banner">
+                </div>
+                <div class="cat-info-col">
+                    <span class="badge badge-primary" style="margin-bottom: 8px;">Cosy Living</span>
+                    <h2 style="font-size: 1.8rem; margin-bottom: 10px;">Home & Office Living</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">
+                        Equip your workplace with ergonomic mesh support, ceramic mugs, and smart LED lights.
+                    </p>
+                    <a href="products.html?category=home%20%26%20living" class="btn btn-primary btn-sm">Explore Home & Living</a>
+                </div>
+            </div>
+
+            <!-- Category Card 4 -->
+            <div class="category-hero-card">
+                <div class="cat-img-col">
+                    <img src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=600&q=80" alt="Fitness banner">
+                </div>
+                <div class="cat-info-col">
+                    <span class="badge badge-secondary" style="margin-bottom: 8px;">Active Health</span>
+                    <h2 style="font-size: 1.8rem; margin-bottom: 10px;">Fitness & Outdoors</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">
+                        Reach your sports milestones using eco-friendly TPE mats, vacuum insulated steel flasks, and adjustable dumbbell sets.
+                    </p>
+                    <a href="products.html?category=fitness%20%26%20outdoors" class="btn btn-primary btn-sm">Explore Fitness</a>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-logo-desc">
+                    <div class="logo"><span class="logo-icon">S</span>ShopSphere</div>
+                    <p>Your one-stop destination for premium products, exceptional quality, and an intelligent shopping experience.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Browse Products</a></li>
+                        <li><a href="about.html">About Brand</a></li>
+                        <li><a href="contact.html">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="products.html?category=electronics">Electronics</a></li>
+                        <li><a href="products.html?category=fashion">Fashion</a></li>
+                        <li><a href="products.html?category=home%20%26%20living">Home & Living</a></li>
+                        <li><a href="products.html?category=fitness%20%26%20outdoors">Fitness</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <form class="footer-form" id="footer-newsletter-form">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 ShopSphere. All rights reserved.</div>
+                <div class="footer-payments">
+                    <i class="fab fa-cc-visa" style="font-size: 1.5rem; margin-right: 8px;"></i>
+                    <i class="fab fa-cc-mastercard" style="font-size: 1.5rem; margin-right: 8px;"></i>
+                    <i class="fab fa-cc-paypal" style="font-size: 1.5rem; margin-right: 8px;"></i>
+                    <i class="fab fa-cc-stripe" style="font-size: 1.5rem;"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="back-to-top-btn"><i class="fas fa-chevron-up"></i></div>
+
+    <!-- Chat Bot -->
+    <div class="chat-widget">
+        <div class="chat-btn" id="chat-widget-button"><i class="fas fa-comments"></i></div>
+        <div class="chat-box" id="chat-widget-box">
+            <div class="chat-header">
+                <h4>ShopSphere Smart Bot</h4>
+                <p>Online | Ask us anything</p>
+            </div>
+            <div class="chat-messages" id="chat-messages-container">
+                <div class="chat-msg-bubble bot">Hello! How can I assist you with your ShopSphere shopping experience today?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input-field" placeholder="Type a message...">
+                <button id="chat-send-button"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

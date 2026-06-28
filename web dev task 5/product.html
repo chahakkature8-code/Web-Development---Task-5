@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View product specifications, pricing, reviews, and place orders.">
+    <title>Product Details - ShopSphere</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        .gallery-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .main-img-box {
+            position: relative;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background-color: var(--bg-card);
+            aspect-ratio: 1;
+            cursor: zoom-in;
+        }
+        .main-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.1s ease;
+        }
+        .thumbs-row {
+            display: flex;
+            gap: 12px;
+        }
+        .thumb-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 2px solid var(--border);
+            cursor: pointer;
+        }
+        .thumb-btn.active {
+            border-color: var(--primary);
+        }
+        .thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Tabs specifications & reviews */
+        .tabs-nav {
+            display: flex;
+            border-bottom: 2px solid var(--border);
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+        .tab-btn {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 10px 0;
+            color: var(--text-muted);
+            position: relative;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            color: var(--primary);
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2.5px;
+            background-color: var(--primary);
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+        
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .spec-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .spec-table td:first-child {
+            font-weight: 600;
+            width: 30%;
+        }
+
+        .option-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .option-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        @media(max-width: 768px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="header-wrapper">
+        <nav class="navbar flex-between">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">S</span>
+                ShopSphere
+            </a>
+
+            <!-- Live Search -->
+            <div class="nav-search">
+                <input type="text" class="search-input" placeholder="Search products...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <!-- Links -->
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="categories.html">Categories</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="nav-actions">
+                <div class="theme-switch" id="theme-toggle-btn">
+                    <div class="theme-switch-thumb"><i class="fas fa-sun"></i></div>
+                </div>
+
+                <a href="wishlist.html" class="nav-btn">
+                    <i class="far fa-heart"></i>
+                    <span class="nav-badge wishlist-badge" style="display: none;">0</span>
+                </a>
+
+                <a href="cart.html" class="nav-btn">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="nav-badge cart-badge" style="display: none;">0</span>
+                </a>
+
+                <span id="nav-login-link">
+                    <a href="login.html" class="flex-center" style="gap: 8px;"><i class="fas fa-sign-in-alt"></i> Login</a>
+                </span>
+
+                <button class="hamburger" id="hamburger-menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay-layer"></div>
+    <div class="mobile-nav" id="mobile-nav-drawer">
+        <div class="flex-between mobile-nav-header">
+            <div class="logo"><span class="logo-icon">S</span>ShopSphere</div>
+            <i class="fas fa-times mobile-nav-close" id="mobile-nav-close-btn"></i>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="cart.html">Cart</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- MAIN BODY -->
+    <main class="container section">
+        
+        <!-- Details grid -->
+        <div class="details-grid" id="product-details-grid">
+            
+            <!-- Gallery (Left) -->
+            <div class="gallery-container">
+                <div class="main-img-box" id="zoom-box" onmousemove="zoomImage(event)" onmouseleave="resetZoom()">
+                    <img id="main-product-image" src="" alt="Product Main Image">
+                </div>
+                <div class="thumbs-row" id="product-thumbnails">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Text specifications (Right) -->
+            <div class="qv-details" style="justify-content: flex-start;">
+                <span class="badge badge-primary" id="prod-badge" style="align-self: flex-start; margin-bottom: 8px;"></span>
+                <h1 id="prod-title" style="margin-bottom: 12px; font-size: 2.2rem; line-height: 1.2;"></h1>
+                
+                <div class="product-card-rating" id="prod-rating" style="margin-bottom: 15px; font-size: 0.9rem;">
+                    <!-- stars -->
+                </div>
+
+                <div class="qv-price-row" style="margin: 15px 0 20px;">
+                    <span class="qv-price" id="prod-price" style="font-size: 1.8rem;"></span>
+                    <span class="qv-old-price" id="prod-old-price" style="font-size: 1.3rem;"></span>
+                </div>
+
+                <p class="qv-desc" id="prod-desc" style="font-size: 1.05rem; margin-bottom: 25px;"></p>
+
+                <!-- Options selection -->
+                <div class="flex" style="flex-direction: column; gap: 20px; margin-bottom: 30px;">
+                    <div id="colors-selector" style="display: none;">
+                        <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 8px;">Color Selection:</div>
+                        <div class="flex gap-2" id="color-dots-container"></div>
+                    </div>
+                    <div id="sizes-selector" style="display: none;">
+                        <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 8px;">Size Selection:</div>
+                        <div class="flex gap-2" id="size-badges-container"></div>
+                    </div>
+                </div>
+
+                <!-- Qty and actions -->
+                <div class="qv-actions" style="margin-bottom: 20px;">
+                    <div class="qv-qty" style="height: 48px;">
+                        <button onclick="decrementQty()">-</button>
+                        <input type="text" id="prod-qty" value="1" readonly>
+                        <button onclick="incrementQty()">+</button>
+                    </div>
+                    <button class="btn btn-primary" onclick="addActiveToCart()" style="flex-grow: 1; height: 48px;">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                    <button class="btn btn-secondary" onclick="toggleActiveWishlist()" id="details-wish-btn" style="height: 48px;">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+
+                <div style="font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 15px;">
+                    <div>Availability: <strong id="prod-stock-lbl"></strong></div>
+                    <div>Brand: <strong id="prod-brand-lbl"></strong></div>
+                    <div>Category: <strong id="prod-category-lbl"></strong></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Description/Specs/Reviews Tabs -->
+        <section class="section" style="border-top: 1px solid var(--border); padding-top: 40px;">
+            <div class="tabs-nav">
+                <span class="tab-btn active" onclick="switchTab(this, 'specs-tab')">Specifications</span>
+                <span class="tab-btn" onclick="switchTab(this, 'reviews-tab')">Reviews & Ratings</span>
+            </div>
+            
+            <div class="tab-pane active" id="specs-tab">
+                <table class="spec-table" id="spec-table-body">
+                    <!-- specs -->
+                </table>
+            </div>
+
+            <div class="tab-pane" id="reviews-tab">
+                <div class="grid grid-2 gap-3" id="reviews-pane-grid" style="grid-template-columns: 1fr 1.5fr;">
+                    <!-- Rating summary card -->
+                    <div style="background-color: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 25px; text-align: center; height: fit-content;">
+                        <div style="font-size: 3rem; font-weight: 800; color: var(--primary);" id="tab-rating-avg"></div>
+                        <div class="product-card-rating" id="tab-rating-stars" style="justify-content: center; margin-bottom: 10px; font-size: 1.1rem;"></div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;" id="tab-rating-count"></p>
+                    </div>
+                    <!-- Reviews list -->
+                    <div class="flex" style="flex-direction: column; gap: 20px;" id="reviews-list-container">
+                        <!-- Loaded reviews -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommended Related Products -->
+        <section class="section" style="border-top: 1px solid var(--border); margin-top: 40px;">
+            <div class="section-header">
+                <h2>Related Products</h2>
+                <p>Items you might also like in this category</p>
+            </div>
+            <div class="grid grid-4 gap-3" id="related-products-grid">
+                <!-- dynamic -->
+            </div>
+        </section>
+
+        <!-- Recently Viewed Products -->
+        <section class="section" style="border-top: 1px solid var(--border);">
+            <div class="section-header">
+                <h2>Recently Viewed</h2>
+                <p>Pick up where you left off</p>
+            </div>
+            <div class="grid grid-4 gap-3" id="recently-viewed-grid">
+                <!-- dynamic -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-logo-desc">
+                    <div class="logo"><span class="logo-icon">S</span>ShopSphere</div>
+                    <p>Your one-stop destination for premium products, exceptional quality, and an intelligent shopping experience.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Browse Products</a></li>
+                        <li><a href="about.html">About Brand</a></li>
+                        <li><a href="contact.html">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="products.html?category=electronics">Electronics</a></li>
+                        <li><a href="products.html?category=fashion">Fashion</a></li>
+                        <li><a href="products.html?category=home%20%26%20living">Home & Living</a></li>
+                        <li><a href="products.html?category=fitness%20%26%20outdoors">Fitness</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <form class="footer-form" id="footer-newsletter-form">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 ShopSphere. All rights reserved.</div>
+                <div class="footer-payments">
+                    <i class="fab fa-cc-visa" style="font-size: 1.5rem; margin-right: 8px;"></i>
+                    <i class="fab fa-cc-mastercard" style="font-size: 1.5rem; margin-right: 8px;"></i>
+                    <i class="fab fa-cc-paypal" style="font-size: 1.5rem; margin-right: 8px;"></i>
+                    <i class="fab fa-cc-stripe" style="font-size: 1.5rem;"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="back-to-top-btn"><i class="fas fa-chevron-up"></i></div>
+
+    <!-- Chat Bot -->
+    <div class="chat-widget">
+        <div class="chat-btn" id="chat-widget-button"><i class="fas fa-comments"></i></div>
+        <div class="chat-box" id="chat-widget-box">
+            <div class="chat-header">
+                <h4>ShopSphere Smart Bot</h4>
+                <p>Online | Ask us anything</p>
+            </div>
+            <div class="chat-messages" id="chat-messages-container">
+                <div class="chat-msg-bubble bot">Hello! How can I assist you with your ShopSphere shopping experience today?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input-field" placeholder="Type a message...">
+                <button id="chat-send-button"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Page Details Script -->
+    <script>
+        let currentProduct = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const id = getQueryParam('id');
+            const product = getProductById(id);
+
+            if (!product) {
+                // Not found, redirect to 404
+                window.location.href = '404.html';
+                return;
+            }
+
+            currentProduct = product;
+            populateProductDetails();
+            updateRecentlyViewed(product.id);
+            renderRelatedProducts();
+            renderRecentlyViewed();
+        });
+
+        // Populate fields
+        function populateProductDetails() {
+            document.getElementById('main-product-image').src = currentProduct.image;
+            document.getElementById('prod-title').textContent = currentProduct.name;
+            document.getElementById('prod-desc').textContent = currentProduct.description;
+            document.getElementById('prod-brand-lbl').textContent = currentProduct.brand;
+            document.getElementById('prod-category-lbl').textContent = currentProduct.category;
+
+            // Rating Stars
+            document.getElementById('prod-rating').innerHTML = `
+                ${renderStars(currentProduct.rating)} <span>(${currentProduct.reviews} reviews)</span>
+            `;
+
+            // Badge
+            const badgeEl = document.getElementById('prod-badge');
+            if (currentProduct.badge) {
+                badgeEl.textContent = currentProduct.badge;
+                badgeEl.style.display = 'inline-block';
+            } else {
+                badgeEl.style.display = 'none';
+            }
+
+            // Price calculations
+            const finalPrice = calculateDiscountedPrice(currentProduct.price, currentProduct.discount);
+            document.getElementById('prod-price').textContent = formatCurrency(finalPrice);
+            if (currentProduct.discount > 0) {
+                document.getElementById('prod-old-price').textContent = formatCurrency(currentProduct.price);
+                document.getElementById('prod-old-price').style.display = 'inline';
+            } else {
+                document.getElementById('prod-old-price').style.display = 'none';
+            }
+
+            // Stock
+            const stockLbl = document.getElementById('prod-stock-lbl');
+            if (currentProduct.stock > 0) {
+                stockLbl.innerHTML = `<span class="badge badge-success">In Stock (${currentProduct.stock} items left)</span>`;
+            } else {
+                stockLbl.innerHTML = `<span class="badge badge-danger">Out of Stock</span>`;
+            }
+
+            // Gallery thumbnails loading
+            const thumbs = document.getElementById('product-thumbnails');
+            thumbs.innerHTML = `
+                <button class="thumb-btn active" onclick="switchThumb(this, '${currentProduct.image}')"><img src="${currentProduct.image}" alt="thumb1"></button>
+                <button class="thumb-btn" onclick="switchThumb(this, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=100&q=80')"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=100&q=80" alt="thumb2"></button>
+            `;
+
+            // Color Option
+            const colorSelect = document.getElementById('colors-selector');
+            if (currentProduct.colors && currentProduct.colors.length > 0) {
+                colorSelect.style.display = 'block';
+                document.getElementById('color-dots-container').innerHTML = currentProduct.colors.map((c, i) => `
+                    <button class="option-btn color-dot ${i === 0 ? 'active' : ''}" 
+                        style="background-color: ${c}; width: 34px; height: 34px; border-radius: 50%;" 
+                        onclick="selectOption(this, 'color-dot', '${c}')">
+                    </button>
+                `).join('');
+            }
+
+            // Size Option
+            const sizeSelect = document.getElementById('sizes-selector');
+            if (currentProduct.sizes && currentProduct.sizes.length > 0) {
+                sizeSelect.style.display = 'block';
+                document.getElementById('size-badges-container').innerHTML = currentProduct.sizes.map((s, i) => `
+                    <button class="option-btn size-badge ${i === 0 ? 'active' : ''}" 
+                        onclick="selectOption(this, 'size-badge', '${s}')">
+                        ${s}
+                    </button>
+                `).join('');
+            }
+
+            // Specifications body
+            const specTable = document.getElementById('spec-table-body');
+            let specHtml = '';
+            for (let key in currentProduct.specifications) {
+                specHtml += `
+                    <tr>
+                        <td>${key}</td>
+                        <td>${currentProduct.specifications[key]}</td>
+                    </tr>
+                `;
+            }
+            specTable.innerHTML = specHtml;
+
+            // Reviews Pane
+            document.getElementById('tab-rating-avg').textContent = currentProduct.rating;
+            document.getElementById('tab-rating-stars').innerHTML = renderStars(currentProduct.rating);
+            document.getElementById('tab-rating-count').textContent = `Based on ${currentProduct.reviews} total ratings`;
+
+            // Load mock reviews
+            const reviewsContainer = document.getElementById('reviews-list-container');
+            reviewsContainer.innerHTML = `
+                <div style="border-bottom: 1px solid var(--border); padding-bottom: 15px;">
+                    <div class="flex flex-between" style="margin-bottom: 8px;">
+                        <strong>Alexander K.</strong>
+                        <span class="product-card-rating">${renderStars(5)}</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Outstanding quality. Exceeded expectations. Shipping took only 2 days.</p>
+                </div>
+                <div style="border-bottom: 1px solid var(--border); padding-bottom: 15px;">
+                    <div class="flex flex-between" style="margin-bottom: 8px;">
+                        <strong>Sarah T.</strong>
+                        <span class="product-card-rating">${renderStars(4)}</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Good battery lifespans and comfortable ear cushions. Fits perfectly.</p>
+                </div>
+            `;
+
+            // Wishlist Button initial style
+            updateWishlistButtonState();
+        }
+
+        // Image Zooming Hover
+        function zoomImage(e) {
+            const zoomer = e.currentTarget;
+            const img = zoomer.querySelector('img');
+            const rect = zoomer.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            img.style.transformOrigin = `${x}% ${y}%`;
+            img.style.transform = 'scale(2)';
+        }
+        function resetZoom() {
+            const img = document.getElementById('main-product-image');
+            img.style.transform = 'scale(1)';
+        }
+
+        // Thumb switches
+        function switchThumb(btn, src) {
+            document.getElementById('main-product-image').src = src;
+            document.querySelectorAll('.thumb-btn').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // Select options
+        let activeColor = '';
+        let activeSize = '';
+        function selectOption(btn, className, value) {
+            btn.parentNode.querySelectorAll('.' + className).forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            if (className === 'color-dot') activeColor = value;
+            if (className === 'size-badge') activeSize = value;
+        }
+
+        // Qty adjusters
+        function incrementQty() {
+            const qtyVal = document.getElementById('prod-qty');
+            let val = parseInt(qtyVal.value);
+            if (val < currentProduct.stock) {
+                qtyVal.value = val + 1;
+            }
+        }
+        function decrementQty() {
+            const qtyVal = document.getElementById('prod-qty');
+            let val = parseInt(qtyVal.value);
+            if (val > 1) {
+                qtyVal.value = val - 1;
+            }
+        }
+
+        // Cart placement
+        function addActiveToCart() {
+            const qty = parseInt(document.getElementById('prod-qty').value);
+            
+            // Fallback for default active options
+            if (!activeColor && currentProduct.colors && currentProduct.colors.length > 0) {
+                activeColor = currentProduct.colors[0];
+            }
+            if (!activeSize && currentProduct.sizes && currentProduct.sizes.length > 0) {
+                activeSize = currentProduct.sizes[0];
+            }
+
+            Cart.add(currentProduct.id, qty, activeColor, activeSize);
+        }
+
+        // Wishlist toggling
+        function toggleActiveWishlist() {
+            Wishlist.toggle(currentProduct.id);
+            updateWishlistButtonState();
+        }
+
+        function updateWishlistButtonState() {
+            const btn = document.getElementById('details-wish-btn');
+            if (!btn) return;
+            if (Wishlist.has(currentProduct.id)) {
+                btn.style.color = 'var(--danger)';
+                btn.innerHTML = `<i class="fas fa-heart"></i>`;
+            } else {
+                btn.style.color = 'inherit';
+                btn.innerHTML = `<i class="far fa-heart"></i>`;
+            }
+        }
+
+        // Spec specifications tabs
+        function switchTab(btn, paneId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(paneId).classList.add('active');
+        }
+
+        // Save Recently Viewed
+        function updateRecentlyViewed(id) {
+            let list = Storage.get('recentlyViewed', []);
+            list = list.filter(item => item !== id); // Remove duplicate
+            list.unshift(id); // Add to beginning
+            list = list.slice(0, 4); // Keep last 4
+            Storage.set('recentlyViewed', list);
+        }
+
+        // Render Related Products
+        function renderRelatedProducts() {
+            const container = document.getElementById('related-products-grid');
+            if (!container) return;
+
+            const related = getRelatedProducts(currentProduct.id);
+            renderGridToContainer(related, container);
+        }
+
+        // Render Recently Viewed Products
+        function renderRecentlyViewed() {
+            const container = document.getElementById('recently-viewed-grid');
+            if (!container) return;
+
+            const listIds = Storage.get('recentlyViewed', []);
+            // Filter out current product detail
+            const filteredIds = listIds.filter(id => id !== currentProduct.id).slice(0, 4);
+
+            if (filteredIds.length === 0) {
+                container.parentNode.style.display = 'none';
+                return;
+            }
+
+            const items = filteredIds.map(id => getProductById(id)).filter(Boolean);
+            renderGridToContainer(items, container);
+        }
+
+        function renderGridToContainer(list, container) {
+            if (list.length === 0) {
+                container.innerHTML = `<p style="color:var(--text-muted); grid-column: 1 / -1; text-align:center;">No products available.</p>`;
+                return;
+            }
+
+            let html = '';
+            list.forEach(product => {
+                const finalPrice = calculateDiscountedPrice(product.price, product.discount);
+                const priceHtml = product.discount > 0 
+                    ? `<span class="product-card-price">${formatCurrency(finalPrice)}</span>
+                       <span class="product-card-old-price">${formatCurrency(product.price)}</span>`
+                    : `<span class="product-card-price">${formatCurrency(product.price)}</span>`;
+
+                const badgeHtml = product.badge 
+                    ? `<span class="badge badge-secondary product-card-badge">${product.badge}</span>` 
+                    : '';
+
+                const inStock = product.stock > 0;
+                const stockBadge = inStock 
+                    ? `<span class="badge badge-success">In Stock</span>`
+                    : `<span class="badge badge-danger">Out of Stock</span>`;
+
+                const wishClass = Wishlist.has(product.id) ? 'active' : '';
+
+                html += `
+                    <div class="product-card">
+                        ${badgeHtml}
+                        <button class="product-card-wishlist ${wishClass}" onclick="toggleGridCardWishlist(this, '${product.id}')" aria-label="Add to wishlist">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <div class="product-card-img-wrapper">
+                            <img class="product-card-img" src="${product.image}" alt="${product.name}">
+                            <div class="product-card-actions-overlay">
+                                <button class="product-card-overlay-btn" onclick="openQuickView('${product.id}')" title="Quick View">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="product-card-overlay-btn" onclick="addToCompare('${product.id}')" title="Compare">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-card-content">
+                            <div class="product-card-cat">${product.category}</div>
+                            <a href="product.html?id=${product.id}" class="product-card-title">${product.name}</a>
+                            <div class="product-card-rating">
+                                ${renderStars(product.rating)}
+                                <span>(${product.reviews} reviews)</span>
+                            </div>
+                            <div style="margin-bottom: 12px;">${stockBadge}</div>
+                            <div class="product-card-footer">
+                                <div class="product-card-price-box">
+                                    ${priceHtml}
+                                </div>
+                                <button class="btn btn-primary btn-sm ${inStock ? '' : 'out-of-stock'}" 
+                                    onclick="Cart.add('${product.id}')" ${inStock ? '' : 'disabled'}>
+                                    <i class="fas fa-shopping-cart"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function toggleGridCardWishlist(btn, id) {
+            const added = Wishlist.toggle(id);
+            if (added) btn.classList.add('active');
+            else btn.classList.remove('active');
+        }
+    </script>
+</body>
+</html>

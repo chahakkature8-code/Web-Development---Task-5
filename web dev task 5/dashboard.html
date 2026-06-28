@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View order history, edit addresses, change account configurations.">
+    <title>User Dashboard - ShopSphere</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dash-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .dash-sidebar {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 25px;
+            height: fit-content;
+        }
+        .dash-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        .dash-menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .dash-menu-btn.active, .dash-menu-btn:hover {
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+        .dash-content-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 30px;
+        }
+        .dash-pane {
+            display: none;
+        }
+        .dash-pane.active {
+            display: block;
+        }
+        @media(max-width: 768px) {
+            .dash-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="header-wrapper">
+        <nav class="navbar flex-between">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">S</span>
+                ShopSphere
+            </a>
+
+            <!-- Search -->
+            <div class="nav-search">
+                <input type="text" class="search-input" placeholder="Search products...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <!-- Links -->
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="categories.html">Categories</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="nav-actions">
+                <div class="theme-switch" id="theme-toggle-btn">
+                    <div class="theme-switch-thumb"><i class="fas fa-sun"></i></div>
+                </div>
+
+                <a href="wishlist.html" class="nav-btn">
+                    <i class="far fa-heart"></i>
+                    <span class="nav-badge wishlist-badge" style="display: none;">0</span>
+                </a>
+
+                <a href="cart.html" class="nav-btn">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="nav-badge cart-badge" style="display: none;">0</span>
+                </a>
+
+                <span id="nav-login-link">
+                    <!-- auth link auto filled -->
+                </span>
+
+                <button class="hamburger" id="hamburger-menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay-layer"></div>
+    <div class="mobile-nav" id="mobile-nav-drawer">
+        <div class="flex-between mobile-nav-header">
+            <div class="logo"><span class="logo-icon">S</span>ShopSphere</div>
+            <i class="fas fa-times mobile-nav-close" id="mobile-nav-close-btn"></i>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="cart.html">Cart</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- MAIN BODY -->
+    <main class="container section">
+        
+        <h1 style="margin-bottom: 5px;">User Dashboard</h1>
+        <p style="color: var(--text-muted); margin-bottom: 25px;">Welcome back, <span id="dash-welcome-name" style="font-weight:700; color:var(--primary);">User</span>!</p>
+
+        <!-- Dashboard Layout -->
+        <div class="dash-layout">
+            
+            <!-- Sidebar Navigation (Left) -->
+            <aside class="dash-sidebar">
+                <div class="text-center" style="border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 10px;">
+                    <i class="fas fa-user-circle" style="font-size: 3.5rem; color: var(--primary); margin-bottom: 10px;"></i>
+                    <h3 id="dash-user-name" style="font-size: 1.1rem; line-height: 1.3;">User Profile</h3>
+                    <span id="dash-user-email" style="font-size: 0.8rem; color: var(--text-muted);">email@example.com</span>
+                </div>
+
+                <div class="dash-menu">
+                    <div class="dash-menu-btn active" onclick="switchDashPane(this, 'pane-orders')"><i class="fas fa-box"></i> My Orders</div>
+                    <div class="dash-menu-btn" onclick="switchDashPane(this, 'pane-profile')"><i class="fas fa-user-edit"></i> Edit Profile</div>
+                    <div class="dash-menu-btn" onclick="switchDashPane(this, 'pane-addresses')"><i class="fas fa-map-marked-alt"></i> Address Book</div>
+                    <div class="dash-menu-btn" onclick="switchDashPane(this, 'pane-settings')"><i class="fas fa-cog"></i> Account Settings</div>
+                    <div class="dash-menu-btn" onclick="Auth.logout()" style="color: var(--danger);"><i class="fas fa-sign-out-alt"></i> Log Out</div>
+                </div>
+            </aside>
+
+            <!-- Dashboard Content Container (Right) -->
+            <div class="dash-content-box">
+                
+                <!-- Tab Pane 1: Orders -->
+                <div class="dash-pane active" id="pane-orders">
+                    <h3 style="font-size: 1.25rem; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Order History</h3>
+                    <div id="dash-orders-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Tab Pane 2: Profile Update -->
+                <form class="dash-pane" id="pane-profile" onsubmit="handleProfileUpdate(event)">
+                    <h3 style="font-size: 1.25rem; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Update Profile Information</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="edit-profile-name" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="edit-profile-email" class="form-control" readonly style="opacity: 0.7; background-color: var(--bg-main);">
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;">Email address changes are restricted for security reasons.</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 10px;">Save Profile Changes</button>
+                </form>
+
+                <!-- Tab Pane 3: Saved Addresses -->
+                <div class="dash-pane" id="pane-addresses">
+                    <h3 style="font-size: 1.25rem; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Manage Address Book</h3>
+                    
+                    <!-- Saved items -->
+                    <div class="grid grid-2 gap-2" id="dash-addresses-container" style="grid-template-columns: 1fr 1fr; margin-bottom: 30px; display: grid;">
+                        <!-- populated -->
+                    </div>
+
+                    <!-- Add Address -->
+                    <div style="border-top: 1px solid var(--border); padding-top: 25px;">
+                        <h4 style="font-size: 1.05rem; margin-bottom: 15px;">Add New Address</h4>
+                        <form id="dash-add-address-form" onsubmit="handleAddAddress(event)">
+                            <div class="form-group">
+                                <label class="form-label">Street Address</label>
+                                <input type="text" id="addr-street" class="form-control" placeholder="123 Main St, Apt 4B" required>
+                            </div>
+                            <div class="grid grid-4 gap-2" style="grid-template-columns: repeat(4, 1fr); display: grid;">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label">City</label>
+                                    <input type="text" id="addr-city" class="form-control" placeholder="City" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label">State</label>
+                                    <input type="text" id="addr-state" class="form-control" placeholder="State" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label">Country</label>
+                                    <input type="text" id="addr-country" class="form-control" placeholder="Country" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label">ZIP Code</label>
+                                    <input type="text" id="addr-zip" class="form-control" placeholder="ZIP" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 25px;">Add Address</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tab Pane 4: Settings -->
+                <div class="dash-pane" id="pane-settings">
+                    <h3 style="font-size: 1.25rem; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Account Settings</h3>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div class="flex flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 15px;">
+                            <div>
+                                <strong>Email Notifications</strong>
+                                <p style="font-size: 0.85rem; color: var(--text-muted);">Receive order summaries and discount codes.</p>
+                            </div>
+                            <input type="checkbox" checked style="width: 20px; height: 20px; cursor: pointer;">
+                        </div>
+
+                        <div class="flex flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 15px;">
+                            <div>
+                                <strong>Dark/Light Mode Theme</strong>
+                                <p style="font-size: 0.85rem; color: var(--text-muted);">Switch appearance to match system settings.</p>
+                            </div>
+                            <div class="theme-switch" onclick="document.getElementById('theme-toggle-btn').click();" style="align-self: center;">
+                                <div class="theme-switch-thumb"><i class="fas fa-sun"></i></div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-between">
+                            <div>
+                                <strong style="color: var(--danger);">Deactivate Account</strong>
+                                <p style="font-size: 0.85rem; color: var(--text-muted);">Permanently delete all order logs and details.</p>
+                            </div>
+                            <button onclick="deactivateMockAccount()" class="btn btn-outline btn-sm" style="border-color: var(--danger); color: var(--danger);">Delete Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-logo-desc">
+                    <div class="logo"><span class="logo-icon">S</span>ShopSphere</div>
+                    <p>Your one-stop destination for premium products, exceptional quality, and an intelligent shopping experience.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Browse Products</a></li>
+                        <li><a href="about.html">About Brand</a></li>
+                        <li><a href="contact.html">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="products.html?category=electronics">Electronics</a></li>
+                        <li><a href="products.html?category=fashion">Fashion</a></li>
+                        <li><a href="products.html?category=home%20%26%20living">Home & Living</a></li>
+                        <li><a href="products.html?category=fitness%20%26%20outdoors">Fitness</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <form class="footer-form" id="footer-newsletter-form">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 ShopSphere. All rights reserved.</div>
+                <div class="footer-payments">
+                    <i class="fab fa-cc-visa" style="font-size: 1.5rem; margin-right: 8px;"></i>
+                    <i class="fab fa-cc-mastercard" style="font-size: 1.5rem; margin-right: 8px;"></i>
+                    <i class="fab fa-cc-paypal" style="font-size: 1.5rem; margin-right: 8px;"></i>
+                    <i class="fab fa-cc-stripe" style="font-size: 1.5rem;"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="back-to-top-btn"><i class="fas fa-chevron-up"></i></div>
+
+    <!-- Chat Bot -->
+    <div class="chat-widget">
+        <div class="chat-btn" id="chat-widget-button"><i class="fas fa-comments"></i></div>
+        <div class="chat-box" id="chat-widget-box">
+            <div class="chat-header">
+                <h4>ShopSphere Smart Bot</h4>
+                <p>Online | Ask us anything</p>
+            </div>
+            <div class="chat-messages" id="chat-messages-container">
+                <div class="chat-msg-bubble bot">Hello! How can I assist you with your ShopSphere shopping experience today?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input-field" placeholder="Type a message...">
+                <button id="chat-send-button"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Page Specific Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load dashboard data
+            Auth.renderDashboard();
+        });
+
+        // Tabs pane switcher
+        function switchDashPane(btn, paneId) {
+            document.querySelectorAll('.dash-menu-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.dash-pane').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(paneId).classList.add('active');
+        }
+
+        // Save profile
+        function handleProfileUpdate(e) {
+            e.preventDefault();
+            const name = document.getElementById('edit-profile-name').value.trim();
+            if (name) {
+                const success = Auth.saveUserProfile({ name });
+                if (success) Auth.renderDashboard();
+            }
+        }
+
+        // Add Address
+        function handleAddAddress(e) {
+            e.preventDefault();
+            const street = document.getElementById('addr-street').value.trim();
+            const city = document.getElementById('addr-city').value.trim();
+            const state = document.getElementById('addr-state').value.trim();
+            const country = document.getElementById('addr-country').value.trim();
+            const zip = document.getElementById('addr-zip').value.trim();
+
+            if (street && city && state && country && zip) {
+                Auth.saveAddress({ street, city, state, country, zip });
+                document.getElementById('dash-add-address-form').reset();
+            }
+        }
+
+        function deactivateMockAccount() {
+            showToast('Account deactivated successfully.', 'info');
+            Auth.logout();
+        }
+    </script>
+</body>
+</html>
